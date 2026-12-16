@@ -115,9 +115,75 @@ body {
 /* OpenSeadragon's own canvas fills the frame */
 .viewer .openseadragon-canvas { outline: none; }
 
-/* OSD's control strip, nudged clear of the frame's rounded corner */
-.viewer .openseadragon-container > div:last-child {
-  margin: 6px;
+/* --------------------------------------------------------------------------
+   Map controls — ours, not OpenSeadragon's. Same language as the switch.
+   -------------------------------------------------------------------------- */
+
+.mapctl {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px;
+  background: var(--btn-bg);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  backdrop-filter: blur(8px);
+  opacity: 0.8;
+}
+
+.mapctl:hover,
+.mapctl:focus-within { opacity: 1; }
+
+.mapctl__btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  color: var(--btn-ink);
+  background: none;
+  border: 0;
+  border-radius: 7px;
+}
+
+.mapctl__btn:hover { background: var(--edge); }
+
+.mapctl__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+
+.mapctl__btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapctl__btn .icon-shrink { display: none; }
+
+/* OSD's full-page mode puts the viewer on the body; flip the icon with it */
+body.fullpage .mapctl__btn .icon-shrink { display: block; }
+body.fullpage .mapctl__btn .icon-expand { display: none; }
+
+body.fullpage .mapctl {
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+/* a touch screen has no hover to reveal them, so they sit a little larger */
+@media (hover: none) {
+  .mapctl { opacity: 0.9; }
+  .mapctl__btn { width: 34px; height: 34px; }
 }
 
 /* the colour-scheme switch — card's top-right corner, over the map */
