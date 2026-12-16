@@ -14,9 +14,9 @@
       showNavigationControl: false,
       navigatorPosition: 'NONE',
 
-      // one step past 1:1, so the deepest zoom is a close look rather than a
+      // a little past 1:1, so the deepest zoom lands soft rather than on a
       // hard stop. There is no detail past native — this is upscaling.
-      maxZoomPixelRatio: 2.0,
+      maxZoomPixelRatio: 1.33,
       minZoomImageRatio: 0.85,
       visibilityRatio: 1.0,
       constrainDuringPan: true,
