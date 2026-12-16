@@ -1,0 +1,12 @@
+# the working plan, not part of the published page
+PLAN.txt
+
+# superseded favicon attempts, kept on disk but not shipped
+assets/favicon-dark.png
+assets/favicon-light.png
+
+# the old fallback image, 3.5 MB for nothing once the tiles exist
+assets/placeholder-sheet.jpg
+
+.DS_Store
+Thumbs.db
