@@ -28,6 +28,7 @@ version of the finished sheet and the page that shows it.
     js/app.js           OpenSeadragon setup and the scheme switch
     tiles/              the Deep Zoom pyramid, 14 levels, 760 tiles
     assets/favicon.png  the sheet's own griffin
+    vendor/             OpenSeadragon 5.0.1, vendored rather than hotlinked
 
 ## How it works
 
@@ -37,7 +38,8 @@ it: 254 px tiles, 1 px overlap, JPEG. The whole pyramid is
 6.7 MB, so the page stays light and only loads the tiles you are actually
 looking at.
 
-OpenSeadragon comes off a CDN. Zoom is capped at the sheet's native resolution,
+OpenSeadragon is vendored into `vendor/`, not loaded from a CDN, so no third
+party can change what runs on the page. Zoom is capped at the sheet's native resolution,
 because past that there is nothing left to show.
 
 ## Running it locally
